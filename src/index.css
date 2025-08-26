@@ -1,0 +1,313 @@
+/* Tailwind CSS v4 imports */
+@import "tailwindcss";
+
+/* Include all DaisyUI components - testing if selective import is causing issues */
+@plugin "daisyui" {
+  themes: all;
+}
+
+/* True Wireframe Styles - Low fidelity sketched appearance */
+[data-theme="wireframe"] {
+  /* Use a simple, clean font */
+  font-family: "Courier New", monospace !important;
+
+  /* Remove all colors - everything is black and white */
+  * {
+    color: #000 !important;
+    background-color: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Main background */
+  body {
+    background: white !important;
+    position: relative;
+  }
+
+  /* Add grid paper background */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: linear-gradient(
+        0deg,
+        transparent 24%,
+        rgba(0, 0, 0, 0.03) 25%,
+        rgba(0, 0, 0, 0.03) 26%,
+        transparent 27%,
+        transparent 74%,
+        rgba(0, 0, 0, 0.03) 75%,
+        rgba(0, 0, 0, 0.03) 76%,
+        transparent 77%,
+        transparent
+      ),
+      linear-gradient(
+        90deg,
+        transparent 24%,
+        rgba(0, 0, 0, 0.03) 25%,
+        rgba(0, 0, 0, 0.03) 26%,
+        transparent 27%,
+        transparent 74%,
+        rgba(0, 0, 0, 0.03) 75%,
+        rgba(0, 0, 0, 0.03) 76%,
+        transparent 77%,
+        transparent
+      );
+    background-size: 20px 20px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Make everything position relative for the sketchy borders */
+  .card,
+  .stats,
+  .btn,
+  .input,
+  .select,
+  .textarea,
+  .modal-box,
+  .alert,
+  .stat,
+  .badge,
+  .radial-progress,
+  .progress,
+  .navbar,
+  .drawer-side {
+    position: relative !important;
+    background: white !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  /* Hand-drawn border effect using SVG filters */
+  .card::before,
+  .stats::before,
+  .btn::before,
+  .input::before,
+  .select::before,
+  .textarea::before,
+  .modal-box::before,
+  .alert::before,
+  .stat::before,
+  .navbar::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border: 2px solid #000;
+    pointer-events: none;
+    border-radius: 0;
+
+    /* Create rough, hand-drawn effect */
+    filter: url("#roughPaper");
+    opacity: 0.8;
+  }
+
+  /* Double border for important elements */
+  .card::after,
+  .stats::after,
+  .modal-box::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    border: 1px solid #000;
+    pointer-events: none;
+    border-radius: 0;
+    opacity: 0.3;
+  }
+
+  /* Buttons as simple boxes */
+  .btn {
+    border: 2px solid #000 !important;
+    background: white !important;
+    color: #000 !important;
+    text-transform: none !important;
+    font-weight: normal !important;
+    padding: 8px 16px !important;
+    position: relative;
+  }
+
+  .btn:hover {
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(0, 0, 0, 0.05) 10px,
+      rgba(0, 0, 0, 0.05) 20px
+    ) !important;
+  }
+
+  /* Primary button gets crosshatch */
+  .btn-primary {
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 3px,
+      #000 3px,
+      #000 4px
+    ) !important;
+    color: #000 !important;
+  }
+
+  /* Stats as simple text */
+  .stat-value {
+    font-family: "Courier New", monospace !important;
+    font-weight: normal !important;
+    color: #000 !important;
+  }
+
+  .stat-title,
+  .stat-desc {
+    color: #666 !important;
+    font-size: 12px !important;
+  }
+
+  /* Progress and radial progress as simple shapes */
+  .radial-progress {
+    background: white !important;
+    border: 2px solid #000 !important;
+  }
+
+  .radial-progress::before {
+    content: attr(aria-valuenow) "%";
+    color: #000 !important;
+  }
+
+  /* Tables with hand-drawn borders */
+  table,
+  th,
+  td {
+    border: 1px solid #000 !important;
+  }
+
+  /* Remove all badges colors - just boxes */
+  .badge {
+    border: 1px solid #000 !important;
+    background: white !important;
+    color: #000 !important;
+  }
+
+  /* Links as underlined text */
+  a {
+    text-decoration: underline !important;
+    color: #000 !important;
+  }
+
+  /* Headings with underlines */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    border-bottom: 2px solid #000;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+    font-weight: normal !important;
+  }
+
+  /* Sidebar styling */
+  .drawer-side {
+    background: white !important;
+    border-right: 2px solid #000 !important;
+  }
+
+  /* Navigation items */
+  .menu li a {
+    border: 1px solid transparent !important;
+    margin: 4px !important;
+  }
+
+  .menu li a:hover,
+  .menu li a.active {
+    border: 1px solid #000 !important;
+    background: transparent !important;
+  }
+
+  /* Input fields */
+  input,
+  textarea,
+  select {
+    border: 1px solid #000 !important;
+    border-bottom: 2px solid #000 !important;
+    background: white !important;
+    color: #000 !important;
+  }
+
+  /* Remove all icons colors */
+  svg {
+    stroke: #000 !important;
+    fill: none !important;
+  }
+
+  /* Chart modifications */
+  .recharts-layer * {
+    fill: transparent !important;
+    stroke: #000 !important;
+  }
+
+  .recharts-bar-rectangle {
+    fill: url(#wireframePattern) !important;
+    stroke: #000 !important;
+    stroke-width: 2 !important;
+  }
+
+  .recharts-line {
+    stroke: #000 !important;
+    stroke-width: 2 !important;
+    stroke-dasharray: 5, 5 !important;
+  }
+
+  .recharts-funnel-trapezoid {
+    fill: transparent !important;
+    stroke: #000 !important;
+    stroke-width: 2 !important;
+  }
+
+  /* Hide all images and replace with placeholder boxes */
+  img {
+    opacity: 0 !important;
+    border: 2px dashed #999 !important;
+  }
+
+  img::after {
+    content: "[IMAGE]";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #999;
+  }
+
+  /* Add annotation for wireframe */
+  #root::after {
+    content: "WIREFRAME v0.1 - Low Fidelity Prototype";
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    font-size: 10px;
+    color: #999;
+    font-family: "Courier New", monospace;
+    z-index: 10000;
+  }
+}
+
+/* SVG filter for rough edges */
+body {
+  position: relative;
+}
+
+svg#wireframe-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+}

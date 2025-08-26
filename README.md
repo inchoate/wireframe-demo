@@ -10,6 +10,10 @@ You know the drill. You build a gorgeous executive dashboard with stunning chart
 
 This project demonstrates a brilliant solution - a **"Wireframe" theme** that transforms your beautiful dashboard into an obviously low-fidelity prototype with just one click!
 
+![Wireframe Theme Demo](./wireframe.gif)
+
+*Watch the magic happen - from polished dashboard to obvious prototype in one theme switch!*
+
 ### What's Inside
 
 - **Executive Dashboard** with impressive metrics and charts that would make any C-suite executive drool
